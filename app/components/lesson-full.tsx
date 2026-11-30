@@ -195,7 +195,6 @@ export function FullLesson({ data }: { data: FullLessonData }) {
               )}
               {section === "notes" && <LessonNote note={note} />}
               {section === "discussion" && (
-                // Confidential to people with access
                 <CommentThread
                   comments={comments}
                   currentUserId={currentUserId}
