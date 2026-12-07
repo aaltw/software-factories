@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { Button } from "~/components/ui/button";
 
-export const ARROW_NUDGE_CLASSES =
+const ARROW_NUDGE_CLASSES =
   "ml-2 size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1";
 
 type ArrowLinkButtonProps = {
