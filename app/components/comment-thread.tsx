@@ -8,7 +8,7 @@ import { Textarea } from "~/components/ui/textarea";
 import { UserAvatar } from "~/components/user-avatar";
 import { cn, formatRelativeTime } from "~/lib/utils";
 import { MAX_COMMENT_LENGTH } from "~/lib/comments";
-import type { RenderedComment } from "~/modules/lesson-viewer/comment";
+import type { RenderedComment } from "~/modules/lesson-viewer/rendered-comment";
 
 function AuthorBadge({ label }: { label: string }) {
   return (
