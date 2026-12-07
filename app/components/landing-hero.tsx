@@ -31,6 +31,8 @@ export function LandingHero() {
   );
 }
 
+const canvas = { width: 1200, height: 800 };
+
 const blobs = [
   { cx: 140, cy: 120, r: 260, color: "var(--chart-1)" },
   { cx: 1080, cy: 140, r: 240, color: "var(--chart-2)" },
@@ -44,7 +46,7 @@ export function HeroBackdrop() {
       aria-hidden="true"
       focusable="false"
       className="pointer-events-none absolute inset-0 -z-10 size-full text-foreground"
-      viewBox="0 0 1200 800"
+      viewBox={`0 0 ${canvas.width} ${canvas.height}`}
       preserveAspectRatio="xMidYMid slice"
     >
       <HeroBackdropDefs />
@@ -60,8 +62,8 @@ export function HeroBackdrop() {
         ))}
       </g>
       <rect
-        width="1200"
-        height="800"
+        width={canvas.width}
+        height={canvas.height}
         fill="url(#hero-grid)"
         opacity="0.06"
         mask="url(#hero-edges)"
@@ -94,7 +96,11 @@ function HeroBackdropDefs() {
         <stop offset="100%" stopColor="white" stopOpacity="1" />
       </radialGradient>
       <mask id="hero-edges">
-        <rect width="1200" height="800" fill="url(#hero-fade)" />
+        <rect
+          width={canvas.width}
+          height={canvas.height}
+          fill="url(#hero-fade)"
+        />
       </mask>
     </defs>
   );
