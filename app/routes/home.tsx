@@ -9,15 +9,8 @@ import {
   CardHeader,
 } from "~/components/ui/card";
 import { CourseStatus } from "~/db/schema";
-import {
-  BookOpen,
-  GraduationCap,
-  Users,
-  ArrowRight,
-  User,
-  Moon,
-  Sun,
-} from "lucide-react";
+import { BookOpen, GraduationCap, Users, User, Moon, Sun } from "lucide-react";
+import { ArrowLinkButton } from "~/components/arrow-link-button";
 import { CourseImage } from "~/components/course-image";
 import { DevUI } from "~/components/dev-ui";
 import { getCurrentUserId, getDevCountry } from "~/lib/session";
@@ -245,12 +238,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           progress, take quizzes, and build real-world skills.
         </p>
         <div className="mt-10 flex items-center justify-center gap-4">
-          <Button asChild size="lg">
-            <Link to="/courses">
-              Browse Courses
-              <ArrowRight className="ml-2 size-4" />
-            </Link>
-          </Button>
+          <ArrowLinkButton to="/courses" size="lg">
+            Browse Courses
+          </ArrowLinkButton>
         </div>
       </section>
 
@@ -293,12 +283,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 Start learning with our most popular courses
               </p>
             </div>
-            <Button asChild variant="outline">
-              <Link to="/courses">
-                View all
-                <ArrowRight className="ml-2 size-4" />
-              </Link>
-            </Button>
+            <ArrowLinkButton to="/courses" variant="outline">
+              View all
+            </ArrowLinkButton>
           </div>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featuredCourses.map((course) => (
