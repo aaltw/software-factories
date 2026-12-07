@@ -10,7 +10,7 @@ import {
 import { asc, eq } from "drizzle-orm";
 import { renderComment } from "~/lib/comment-markdown.server";
 import { markdown, type Markdown } from "~/lib/text";
-import type { RenderedComment } from "~/components/comment-thread";
+import type { RenderedComment } from "../comment";
 
 export type CommentAuthor = {
   id: number;
