@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { ArrowLinkButton } from "./arrow-link-button";
+import { buttonVariants } from "./ui/button";
 
 function render(element: ReactElement) {
   return renderToStaticMarkup(<MemoryRouter>{element}</MemoryRouter>);
@@ -10,7 +11,14 @@ function render(element: ReactElement) {
 
 function classesOf(html: string, tag: string): string[] {
   const match = html.match(new RegExp(`<${tag}\\b[^>]*\\bclass="([^"]*)"`));
-  return match ? match[1].split(/\s+/) : [];
+  if (!match) return [];
+  const decoded = match[1]
+    .replaceAll("&#x27;", "'")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&gt;", ">")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&amp;", "&");
+  return decoded.split(/\s+/);
 }
 
 describe("ArrowLinkButton", () => {
@@ -49,19 +57,18 @@ describe("ArrowLinkButton", () => {
     for (const move of moves) expect(move).toMatch(/^motion-safe:/);
   });
 
-  it("passes the button variant through", () => {
-    const outline = classesOf(
+  it("passes the button variant and size through", () => {
+    const link = classesOf(
       render(
-        <ArrowLinkButton to="/courses" variant="outline">
+        <ArrowLinkButton to="/courses" variant="outline" size="lg">
           View all
         </ArrowLinkButton>
       ),
       "a"
     );
-    const primary = classesOf(
-      render(<ArrowLinkButton to="/courses">View all</ArrowLinkButton>),
-      "a"
+    const expected = buttonVariants({ variant: "outline", size: "lg" }).split(
+      /\s+/
     );
-    expect(outline).not.toEqual(primary);
+    for (const c of expected) expect(link).toContain(c);
   });
 });
